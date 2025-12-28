@@ -17,15 +17,15 @@ export default function Home() {
     const [editingTask, setEditingTask] = useState(null);
 
     useEffect(() => {
-        setTasks(mockAPI.getTasks());
+        const loadTasks = async () => {
+            const fetchedTasks = mockAPI.getTasks();
+            setTasks(fetchedTasks);
+        };
+        loadTasks();
     }, []);
 
-    useEffect(() => {
-        console.log('task changed');
-        
-        tasks.length !==0 && mockAPI.saveTasks(tasks);
-        console.log(tasks);
-        
+    useEffect(() => {        
+        tasks.length !==0 && mockAPI.saveTasks(tasks);        
     }, [tasks]);
 
     const handleSaveTask = (formData) => {
